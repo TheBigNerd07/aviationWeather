@@ -1,0 +1,234 @@
+:root {
+  --bg: #eef3f0;
+  --panel: #ffffff;
+  --ink: #162027;
+  --muted: #546068;
+  --line: #d6e0db;
+  --accent: #006d77;
+  --vfr: #118c4f;
+  --mvfr: #2f7ed8;
+  --ifr: #c78800;
+  --lifr: #b42318;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% 0%, #dce8e2 0%, var(--bg) 38%, #e8eff4 100%);
+  color: var(--ink);
+}
+
+.app-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.sub {
+  margin: 0.35rem 0 1rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+label {
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+input {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.units {
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(120deg, #007d87, var(--accent));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.toolbar {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.utc-clock {
+  margin: 0 0 0 auto;
+}
+
+.status {
+  min-height: 1.2rem;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+}
+
+.results {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.airport-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.airport-card.changed {
+  border-color: #1f6feb;
+  box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.16);
+}
+
+.airport-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.badge.vfr { background: var(--vfr); }
+.badge.mvfr { background: var(--mvfr); }
+.badge.ifr { background: var(--ifr); }
+.badge.lifr { background: var(--lifr); }
+
+.badge.risk-green { background: var(--vfr); }
+.badge.risk-yellow { background: #cf8d00; }
+.badge.risk-red { background: var(--lifr); }
+
+.section-title {
+  margin: 1rem 0 0.45rem;
+  font-size: 0.95rem;
+}
+
+.raw {
+  margin: 0;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: #f5f8f7;
+  border: 1px solid #e5ece8;
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.45rem;
+}
+
+.data-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  background: #fbfdfc;
+}
+
+.data-item .k {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.timeline {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.errors {
+  margin: 0.6rem 0 0;
+  color: #b42318;
+}
+
+.runway-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.runway-row input,
+.runway-row select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem;
+  min-width: 90px;
+}
+
+.small {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .input-panel {
+    display: none;
+  }
+  .airport-card {
+    break-inside: avoid;
+    border-color: #ddd;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-shell { padding: 0.7rem; }
+  .panel, .airport-card { padding: 0.8rem; }
+}

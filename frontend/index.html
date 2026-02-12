@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight-Sim Weather Briefing</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel input-panel">
+      <h1>Flight-Sim Weather Briefing</h1>
+      <p class="sub">Pilot-style weather brief for up to 4 airports</p>
+
+      <form id="briefing-form">
+        <div class="grid">
+          <label>
+            Departure ICAO
+            <input id="departure" maxlength="4" placeholder="KBOI" required />
+          </label>
+          <label>
+            Destination ICAO
+            <input id="destination" maxlength="4" placeholder="KSEA" required />
+          </label>
+          <label>
+            Alternate ICAO (optional)
+            <input id="alternate" maxlength="4" placeholder="KSLC" />
+          </label>
+          <label>
+            Additional Airports (comma-separated)
+            <input id="additional" placeholder="KDEN, KPDX" />
+          </label>
+        </div>
+
+        <fieldset class="units">
+          <legend>Units</legend>
+          <label><input type="radio" name="units" value="US" checked /> US (SM/ft/kt/inHg)</label>
+          <label><input type="radio" name="units" value="METRIC" /> Metric (m/m/kt/hPa)</label>
+        </fieldset>
+
+        <button type="submit" id="submit-btn">Generate Briefing</button>
+      </form>
+
+      <div class="toolbar">
+        <button type="button" id="copy-briefing" disabled>Copy Briefing Text</button>
+        <button type="button" id="download-json" disabled>Download JSON</button>
+        <button type="button" id="print-pdf" disabled>Print / Save PDF</button>
+        <label class="small">Auto-refresh (min)
+          <select id="auto-refresh">
+            <option value="0">Off</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <p class="small utc-clock">UTC now: <span id="utc-now">--:--:--Z</span></p>
+      </div>
+
+      <p id="status" class="status"></p>
+      <p id="generated-at" class="small"></p>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
